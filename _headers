@@ -1,0 +1,5 @@
+# Cloudflare Pages：圖片與影片快取一天，過期後先用舊檔、背景更新
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/video/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
