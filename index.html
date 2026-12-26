@@ -5,188 +5,466 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>凱文大叔 Kevin Tsai｜開發者 × 老師 × 創作者</title>
 <meta name="description" content="凱文大叔 Kevin Tsai 的互動式自我介紹：YouTube 教學、Hahow 課程、AI 產品與開發實作。">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#070b16;--panel:#101a2e;--line:#22314f;--txt:#e8eef7;--mut:#9fb0c7;--acc:#38bdf8;--amb:#f59e0b;--pink:#f472b6}
-body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
-#stars{position:fixed;inset:0;z-index:0}
-main{position:relative;z-index:1}
-section{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8vh 6vw;text-align:center}
-h1{font-size:clamp(2.6rem,9vw,5.5rem);line-height:1.15;background:linear-gradient(90deg,#38bdf8,#f59e0b,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(1.9rem,6vw,3.4rem);margin-bottom:1.2rem}
-p{font-size:clamp(1.05rem,2.6vw,1.45rem);line-height:1.95;color:var(--mut);max-width:860px}
-.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s}
-.reveal.in{opacity:1;transform:none}
-.tag{display:inline-block;border:1px solid var(--line);background:rgba(16,26,46,.8);color:#7dd3fc;border-radius:999px;padding:.4rem 1.1rem;margin:.3rem;font-size:1rem}
-.stats{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2rem}
-.stat{background:rgba(16,26,46,.85);border:1px solid var(--line);border-radius:20px;padding:1.6rem 2rem;min-width:190px}
-.stat b{display:block;font-size:2.6rem;color:var(--amb)}
-.stat span{color:var(--mut)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;width:min(1080px,92vw);margin-top:2rem;text-align:left}
-.card{background:rgba(16,26,46,.9);border:1px solid var(--line);border-radius:20px;padding:1.6rem;transition:.35s;text-decoration:none;color:var(--txt);display:block}
-.card:hover{transform:translateY(-8px) scale(1.02);border-color:var(--acc);box-shadow:0 18px 40px rgba(56,189,248,.18)}
-.card h3{font-size:1.35rem;margin-bottom:.6rem}
+:root{--bg:#070b16;--panel:#0e1729;--line:#22314f;--txt:#e8eef7;--mut:#a5b5cb;--acc:#38bdf8;--amb:#f59e0b;--ease:cubic-bezier(.2,.7,.2,1)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--txt);overflow-x:clip}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amb);outline-offset:4px}
+
+/* 環境光與微塵：固定在最底層，讓各段落待在同一個空間裡 */
+.glow{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.glow.on{opacity:1}
+.glow.blue{background:radial-gradient(90vw 80vh at 82% 12%,rgba(30,92,168,.30),transparent 70%)}
+.glow.amber{background:radial-gradient(90vw 80vh at 14% 78%,rgba(176,98,22,.24),transparent 70%)}
+.glow.teal{background:radial-gradient(90vw 80vh at 84% 72%,rgba(16,128,128,.26),transparent 70%)}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+
+/* 導覽 */
+.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,20px);height:56px;background:rgba(7,11,22,.96);border-bottom:1px solid rgba(34,49,79,.7);transform:translateY(-100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.nav.show{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+.nav a{color:var(--mut);text-decoration:none;font-size:.95rem;padding:.6rem .8rem;transition:color .3s}
+.nav a:hover,.nav a[aria-current]{color:var(--txt)}
+.nav .name{color:var(--txt);font-weight:700;padding-left:0}
+.nav i{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--amb);transform:scaleX(0);transform-origin:left}
+
+/* 共用排版 */
+section{padding:clamp(96px,17vh,180px) 6vw;display:flex;flex-direction:column;align-items:center;text-align:center}
+h1{font-size:clamp(2.8rem,7.2vw,6.2rem);line-height:1.08;font-weight:800}
+.nb{display:inline-block} /* 中文以子句為單位換行，不斷在詞中間 */
+h2{font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.25;margin-bottom:1.2rem}
+p{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.9;color:var(--mut);max-width:860px}
+
+/* 進場：以單一元素為單位，依序跟上 */
+.js .rise{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.js .rise.in{opacity:1;transform:none}
+
+/* 場景：外層決定捲動長度，內層固定在畫面上 */
+.scene{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pic{position:absolute;inset:0;overflow:hidden}
+.pic img,.pic canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) var(--fy,50%)}
+.pic canvas{opacity:0;transition:opacity .8s}
+.pic.live canvas{opacity:1}
+
+.hero{height:175vh;height:175svh}
+.hero .pic{--fx:18%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.25),transparent 25%,transparent 42%,rgba(7,11,22,.78) 74%,var(--bg))}
+.fade{position:absolute;inset:0;background:var(--bg);opacity:0}
+.intro{position:absolute;left:max(6vw,20px);right:max(6vw,20px);bottom:clamp(64px,10vh,104px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2rem clamp(2rem,5vw,5rem);align-items:end}
+.intro h1{text-shadow:0 2px 30px rgba(7,11,22,.6)}
+.intro p{color:#d3deec;line-height:1.8}
+.intro .tags{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{border:1px solid rgba(125,211,252,.28);background:rgba(10,17,32,.72);color:#a9def9;border-radius:999px;padding:.32rem .9rem;font-size:.95rem}
+.js .intro>*{animation:arrive 1.3s var(--ease) both}.js .intro>:nth-child(2){animation-delay:.22s}
+@keyframes arrive{from{opacity:0;transform:translateY(26px)}}
+.scroll{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--mut);font-size:.95rem}
+
+/* 過場 */
+.band{position:relative;height:88vh;height:88svh;overflow:hidden;display:flex;align-items:center}
+.band .pic{inset:-9% 0}
+.band .pic img{will-change:transform}
+.cap{position:relative;z-index:2;font-size:clamp(2.2rem,6.4vw,5.4rem);line-height:1.25;font-weight:800;text-shadow:0 2px 28px rgba(7,11,22,.75);padding:0 max(6vw,20px)}
+.cap span{display:block}
+.coffee .pic{left:auto;right:0;width:52%;--fx:30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(180deg,transparent 8%,#000 20%,#000 76%,transparent 91%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(180deg,transparent 8%,#000 20%,#000 76%,transparent 91%);mask-composite:intersect}
+.fight{align-items:flex-end}
+.fight .cap{width:100%;text-align:center;padding-bottom:9vh}
+.fight .pic{-webkit-mask-image:linear-gradient(180deg,transparent 8%,#000 26%,#000 52%,transparent 91%);mask-image:linear-gradient(180deg,transparent 8%,#000 26%,#000 52%,transparent 91%)}
+.edit{height:170vh;height:170svh}
+.edit .stage{clip-path:inset(var(--cy,0) var(--cx,0) round var(--cr,0));display:flex;align-items:flex-end}
+.edit .pic{-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent);mask-image:linear-gradient(180deg,#000 52%,transparent)}
+.edit .cap{width:100%;text-align:center;padding-bottom:11vh}
+
+/* 數字 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);width:min(1120px,100%);margin:2.4rem 0 3rem}
+.stat{padding:.6rem 1rem;border-left:1px solid var(--line)}
+.stat:first-child{border:0}
+.stat b{display:block;font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.2;color:var(--amb);font-variant-numeric:tabular-nums}
+.stat span{color:var(--mut);font-size:1.05rem}
+
+/* 卡片 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem;width:min(1160px,100%);margin-top:2rem;text-align:left}
+.card,.gcard{height:100%;background:rgba(14,23,41,.9);border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--txt);transition:border-color .35s,background .35s,transform .5s var(--ease)}
+.card{display:flex;flex-direction:column;padding:1.7rem}
+.card:hover,.gcard:hover{border-color:rgba(56,189,248,.6);background:#122038;transform:translateY(-4px)}
+.card h3{font-size:1.3rem;margin-bottom:.6rem}
 .card p{font-size:1rem;line-height:1.75}
-.card .go{color:var(--acc);margin-top:.8rem;display:block}
+.card .go{color:var(--acc);margin-top:auto;padding-top:1.1rem}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;width:min(1160px,100%);margin-top:2rem}
+.gcard{display:block;overflow:hidden;text-align:left}
+.gcard figure{overflow:hidden;aspect-ratio:16/9}
+.gcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.gcard:hover img{transform:scale(1.045)}
+.gcard div{padding:1.2rem 1.4rem 1.4rem}.gcard h3{font-size:1.15rem;margin-bottom:.4rem}.gcard p{font-size:1rem;line-height:1.7}
+
+/* 經歷 */
+.path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6vw;width:min(1120px,100%);text-align:left}
+.path h2{position:sticky;top:38vh;align-self:start}
+.timeline{position:relative;padding-left:2.4rem}
+.timeline::before,.timeline>i{content:"";position:absolute;left:6px;top:14px;bottom:0;width:2px;background:var(--line)}
+.timeline>i{background:var(--amb);transform:scaleY(var(--p,1));transform-origin:top}
+.tl{position:relative;padding-bottom:clamp(3rem,9vh,6rem)}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:calc(-2.4rem - 0px);top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:background .5s,border-color .5s}
+.tl.lit::before{background:var(--amb);border-color:var(--amb)}
+.tl h3{font-size:clamp(1.25rem,2vw,1.6rem);margin-bottom:.4rem}
+.js .tl h3,.js .tl p{opacity:.38;transition:opacity .6s}.js .tl.lit h3,.js .tl.lit p{opacity:1}
+
+/* 原則：固定住畫面，一句一句亮起 */
+.creed{height:230vh;height:230svh}
+.creed .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw}
+.big{font-size:clamp(2.6rem,8vw,6.4rem);font-weight:800;color:var(--amb);line-height:1.3;max-width:none}
+.creed p:not(.big){margin-top:1.1rem;color:var(--txt);font-size:clamp(1.1rem,2.1vw,1.7rem);line-height:1.6}
+.js .creed .line{opacity:.16;transition:opacity .7s}.js .creed .line.lit{opacity:1}
+
+/* 剪輯課：時間軸每段寬度就是該章分鐘數 */
+.facts{grid-template-columns:repeat(3,1fr);width:min(860px,100%)}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.6rem);width:min(1160px,100%);text-align:left}
+.ways video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#0b1220}
+.ways h3{font-size:clamp(1.25rem,2vw,1.6rem);margin:1.1rem 0 .3rem}.ways p{font-size:1.05rem;line-height:1.75}
+.reel{width:min(1160px,100%);margin:clamp(4rem,10vh,7rem) 0 2rem;text-align:left}
+.reel ol,.reel ul{list-style:none}
+.strip{position:sticky;top:56px;z-index:3;display:flex;gap:3px;padding:14px 0;background:var(--bg)}
+.strip span{flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#12303a;color:#8fb9bd;display:flex;align-items:center;padding-left:.8rem;overflow:hidden;white-space:nowrap;transition:background .4s,color .4s}
+.strip span:first-child{padding:0}.strip span:first-child b{display:none}
+.strip b{font-size:.95rem;font-weight:600}
+.strip .on{background:#1f7a7c;color:#fff}
+.strip i{position:absolute;top:6px;bottom:6px;left:0;width:2px;background:#ff7a3d;transform:translateX(var(--x,0))}
+.strip i::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top:8px solid #ff7a3d}
+.reel ol>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1rem 3vw;padding:2.2rem 0;border-bottom:1px solid var(--line)}
+.reel ol>li:last-child{border:0}
+.who b{display:block;font-size:1.15rem}.who span{color:var(--mut)}
+.reel h3{font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.4;margin-bottom:.8rem}
+.reel ul li{display:flex;justify-content:space-between;gap:1.5rem;color:var(--mut);line-height:1.6;padding:.28rem 0;font-size:1.05rem}
+.reel ul span{flex:none;font-variant-numeric:tabular-nums}
+.task{margin-top:.8rem;font-size:1.05rem;line-height:1.6;color:#6fd6d0;max-width:none}
+
+/* 小測驗 */
+.quiz button{display:block;margin:.8rem auto;background:rgba(14,23,41,.9);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:1rem 2rem;font:inherit;font-size:1.1rem;cursor:pointer;width:min(520px,86vw);transition:border-color .3s,background .3s}
+.quiz button:hover{border-color:var(--amb)}
+.quiz button.ok{border-color:var(--amb);background:rgba(245,158,11,.16)}
+.quiz button.no{border-color:#64748b;color:var(--mut)}
+#quizResult{margin-top:1.2rem;font-size:1.2rem;line-height:1.6;color:var(--amb);min-height:3.4rem}
+
 .socials{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2rem}
-.social{border-radius:999px;padding:1rem 2.2rem;font-size:1.15rem;font-weight:700;text-decoration:none;color:#fff;transition:.3s}
-.social:hover{transform:scale(1.07)}
+.social{display:block;border-radius:999px;padding:1rem 2.2rem;font-size:1.1rem;font-weight:700;text-decoration:none;color:#fff;transition:filter .3s,transform .5s var(--ease)}
+.social:hover{filter:brightness(1.12);transform:translateY(-3px)}
 .yt{background:#e11d48}.th{background:#111;border:1px solid #475569}.fb{background:#2563eb}.hh{background:#f59e0b;color:#111}
-.timeline{width:min(760px,92vw);text-align:left;margin-top:1rem}
-.tl{border-left:3px solid var(--line);padding:0 0 1.6rem 1.6rem;position:relative}
-.tl::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--amb)}
-.tl h3{color:#fff}.tl p{font-size:1.05rem}
-.quiz button{display:block;margin:.7rem auto;background:rgba(16,26,46,.9);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:1rem 2rem;font-size:1.15rem;cursor:pointer;width:min(520px,88vw);transition:.3s}
-.quiz button:hover{border-color:var(--amb);transform:scale(1.03)}
-#quizResult{margin-top:1.2rem;font-size:1.35rem;color:var(--amb);min-height:2.2rem}
-.scroll{position:absolute;bottom:28px;color:var(--mut);animation:bob 1.8s infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
-footer{padding:3rem 6vw 5rem;text-align:center;color:var(--mut);position:relative;z-index:1}
-.big{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;color:var(--amb);line-height:1.3}
+footer{padding:3rem 6vw 5rem;text-align:center;color:var(--mut);line-height:1.8}
 
-.hero-bg{position:absolute;inset:0;background:url(img/hero.webp) center/cover;opacity:.55;z-index:-1}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.35),rgba(7,11,22,.92))}
-.band{height:62vh;overflow:hidden;position:relative}
-.band img{width:100%;height:130%;object-fit:cover;position:absolute;left:0;top:-15%;will-change:transform}
-.band .cap{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:clamp(1.3rem,4vw,2.2rem);font-weight:800;text-shadow:0 3px 18px #000;z-index:2}
-.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.55),transparent 35%,transparent 60%,rgba(7,11,22,.75))}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem;width:min(1140px,94vw);margin-top:2rem}
-.gcard{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:rgba(16,26,46,.92);text-decoration:none;color:var(--txt);transition:.35s;text-align:left}
-.gcard:hover{transform:translateY(-8px) scale(1.02);border-color:var(--amb)}
-.gcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.gcard div{padding:1.1rem 1.3rem}.gcard h3{font-size:1.15rem;margin-bottom:.4rem}.gcard p{font-size:.98rem;line-height:1.65}
-.pop{opacity:0;transform:translateY(70px) scale(.94);transition:opacity .9s,transform .9s}
-.pop.in{opacity:1;transform:none}
-
-@media (max-width:640px){
-section{min-height:auto;padding:12vh 6vw}
-section:first-of-type{min-height:100svh}
-h1{font-size:3rem}h2{font-size:2rem}p{font-size:1.05rem;line-height:1.85}
-.hero-bg{background-position:68% center;opacity:.5}
-.band{height:44vh}.band .cap{font-size:1.45rem;bottom:18px;padding:0 5vw}
-.stats{display:grid;grid-template-columns:1fr 1fr;width:100%}
-.stat{min-width:0;padding:1.2rem .6rem}.stat b{font-size:2rem}
-.cards,.gallery{grid-template-columns:1fr}
-.card,.gcard{width:100%}
-.socials{flex-direction:column;width:100%}.social{text-align:center}
-.timeline{width:100%}
-.big{font-size:2.5rem}
-.tag{font-size:.92rem;padding:.32rem .85rem}
+@media (max-width:820px){
+.nav{height:48px}.nav div{display:none}
+.intro{grid-template-columns:1fr;gap:.8rem}
+.intro{bottom:64px}
+.shade{background:linear-gradient(180deg,rgba(7,11,22,.2),transparent 25%,transparent 34%,rgba(7,11,22,.82) 62%,var(--bg))}
+.stats{grid-template-columns:1fr 1fr;gap:2.2rem 0}.stat:nth-child(odd){border:0}
+.facts{grid-template-columns:repeat(3,1fr)}.facts .stat{padding:.4rem .5rem;border-left:1px solid var(--line)}.facts .stat:first-child{border:0}.facts .stat b{font-size:2.3rem}.facts .stat{padding:.4rem .2rem}.facts .stat span{font-size:.88rem}
+.ways{grid-template-columns:1fr;gap:2.4rem}
+.strip{top:48px}.strip span{height:36px;padding:0;justify-content:center}.strip b{font-size:.8rem}
+.reel ol>li{grid-template-columns:1fr;gap:.6rem;padding:1.8rem 0}.who{display:flex;gap:.8rem;align-items:baseline}
+.gallery{grid-template-columns:1fr}
+.path{grid-template-columns:1fr;gap:1.4rem}.path h2{position:static}
+.band{height:62vh;height:62svh}.coffee .pic{width:74%}
+.socials{flex-direction:column;width:100%}
 }
-
-.band img{height:100%;width:auto;min-width:100%;max-width:none;object-fit:cover;top:0}
-.band{clip-path:inset(6% 4% round 28px);transition:clip-path 1s ease}
-.band.in{clip-path:inset(0 0 round 0)}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.hero,.edit,.creed{height:auto}.creed .stage{height:auto;padding-block:16vh}.stage{position:relative}
+.js .rise,.js .line,.js .tl h3,.js .tl p{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
+<div class="glow blue on"></div><div class="glow amber"></div><div class="glow teal"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<nav class="nav" aria-label="頁面導覽">
+<a class="name" href="#top">凱文大叔</a>
+<div><a href="#numbers">數字</a><a href="#work">在做什麼</a><a href="#path">經歷</a><a href="#course">剪輯課</a><a href="#tests">實測</a><a href="#find">找到我</a></div>
+<i></i>
+</nav>
 <main>
-<section style="position:relative">
-<div class="hero-bg"></div>
+<div class="scene hero" id="top" data-glow="blue">
+<div class="stage">
+<div class="pic" data-depth="img/hero-depth.webp" data-eye=".42,.3" data-city="1"><img src="img/hero.webp" alt="凱文大叔在工作室裡，窗外是台北夜景" fetchpriority="high"></div>
+<div class="shade"></div>
+<div class="intro">
 <h1>凱文大叔<br>Kevin Tsai</h1>
-<p style="margin-top:1.2rem">開發者 × 老師 × 創作者<br>白天做企業系統，下班教 AI、拍影片、做產品</p>
-<div style="margin-top:1.4rem"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">AI Agent</span><span class="tag">Vibe Coding</span><span class="tag">AI 剪輯</span></div>
+<div>
+<p>開發者 × 老師 × 創作者<br>白天做企業系統，下班教 AI、拍影片、做產品</p>
+<div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">AI Agent</span><span class="tag">Vibe Coding</span><span class="tag">AI 剪輯</span></div>
+</div>
+</div>
 <div class="scroll">往下滑，認識我 ↓</div>
-</section>
+<div class="fade"></div>
+</div>
+</div>
 
-<div class="band"><img class="px" src="img/xNTxceRZbbY.jpg" alt="Muse Video 2 實戰影片"><div class="cap">實測，不是聽說</div></div>
-<section class="reveal">
-<h2>用數字認識我</h2>
+<div class="band coffee" data-glow="amber"><div class="pic"><img src="img/coffee.webp" alt="手沖咖啡，Muse Video 2 實戰影片畫面" loading="lazy"></div><div class="cap"><span>實測，</span><span>不是聽說</span></div></div>
+<section id="numbers" data-glow="blue">
+<h2 class="rise">用數字認識我</h2>
 <div class="stats">
-<div class="stat"><b data-count="15300">0</b><span>YouTube 訂閱</span></div>
-<div class="stat"><b data-count="171">0</b><span>支教學影片</span></div>
-<div class="stat"><b data-count="56">0</b><span>Hahow 課程單元</span></div>
-<div class="stat"><b data-count="30">0</b><span>天鐵人賽系列文</span></div>
+<div class="stat rise"><b data-count="15300">15,300+</b><span>YouTube 訂閱</span></div>
+<div class="stat rise"><b data-count="171">171</b><span>支教學影片</span></div>
+<div class="stat rise"><b data-count="56">56</b><span>Hahow 課程單元</span></div>
+<div class="stat rise"><b data-count="30">30</b><span>天鐵人賽系列文</span></div>
 </div>
-<p style="margin-top:2rem">iThome 鐵人賽佳作與鐵人鍊成，知識島大冒險拿下 AI 創新競賽第一名</p>
+<p class="rise"><span class="nb">iThome 鐵人賽佳作與鐵人鍊成，</span><span class="nb">知識島大冒險拿下 AI 創新競賽第一名</span></p>
 </section>
 
-<section class="reveal">
-<h2>我在做什麼</h2>
+<section id="work" data-glow="blue">
+<h2 class="rise">我在做什麼</h2>
 <div class="cards">
-<a class="card" href="https://www.youtube.com/@pg-kt"><h3>🎬 YouTube 教學</h3><p>「凱文大叔 AI 程式設計教室」實測 AI 工具、拆解工作流，從 Muse Video 2 到模型對決，全部實際跑給你看</p><span class="go">去看頻道 →</span></a>
-<a class="card" href="https://hahow.in/cr/ai-full-stack"><h3>🎓 Hahow 線上課</h3><p>駕馭 AI 的全端實戰養成班，9 章 56 單元，用 Java 21、Spring AI、React 打造企業級 AI CRM</p><span class="go">看課程 →</span></a>
-<a class="card" href="https://subtutor.aicut.mov"><h3>🛠 自己做產品</h3><p>SubTutor 字幕工具、知識島大冒險教育遊戲、p2live2d 說話頭像，想到就做出來給人用</p><span class="go">試用 SubTutor →</span></a>
-<a class="card" href="https://aicut.mov/survey/"><h3>✂️ AI 剪輯課籌備中</h3><p>正在做問券調查，想知道大家用 AI 剪片最卡在哪，先填問券，開課第一時間通知你</p><span class="go">填問券 →</span></a>
+<div class="rise"><a class="card" href="https://www.youtube.com/@pg-kt"><h3>🎬 YouTube 教學</h3><p>「凱文大叔 AI 程式設計教室」實測 AI 工具、拆解工作流，從 Muse Video 2 到模型對決，全部實際跑給你看</p><span class="go">去看頻道 →</span></a></div>
+<div class="rise"><a class="card" href="https://hahow.in/cr/ai-full-stack"><h3>🎓 Hahow 線上課</h3><p>駕馭 AI 的全端實戰養成班，9 章 56 單元，用 Java 21、Spring AI、React 打造企業級 AI CRM</p><span class="go">看課程 →</span></a></div>
+<div class="rise"><a class="card" href="https://subtutor.aicut.mov"><h3>🛠 自己做產品</h3><p>SubTutor 字幕工具、知識島大冒險教育遊戲、p2live2d 說話頭像，想到就做出來給人用</p><span class="go">試用 SubTutor →</span></a></div>
+<div class="rise"><a class="card" href="https://aicut.mov/survey/"><h3>✂️ AI 剪輯課籌備中</h3><p>正在做問券調查，想知道大家用 AI 剪片最卡在哪，先填問券，開課第一時間通知你</p><span class="go">填問券 →</span></a></div>
 </div>
 </section>
 
-<div class="band"><img class="px" src="img/poster.png" alt="Astra 6.3 vs Opus 5.6 打戲對決"><div class="cap">兩個 AI 各贏兩關</div></div>
-<section class="reveal">
-<h2>一路走來</h2>
-<div class="timeline">
+<div class="band fight" data-glow="amber"><div class="pic"><img src="img/fight.webp" alt="Astra 6.3 vs Opus 5.6 打戲對決" loading="lazy"></div><div class="cap">兩個 AI 各贏兩關</div></div>
+<section id="path" data-glow="blue">
+<div class="path">
+<h2 class="rise">一路走來</h2>
+<div class="timeline"><i></i>
 <div class="tl"><h3>企業系統開發者</h3><p>在製造業做 PLM 與內部系統，Java / Spring Boot 後端、React 前端，系統要上線、要有人用，容不得含糊</p></div>
 <div class="tl"><h3>開始教課與寫作</h3><p>把實作經驗寫成 30 天鐵人賽系列，在 Hahow 開 AI 全端課，教 Dify 與 Vibe Coding</p></div>
 <div class="tl"><h3>變成創作者</h3><p>YouTube 頻道經營到 15,000+ 訂閱，實測每個新 AI 工具，踩坑過程全公開</p></div>
 <div class="tl"><h3>現在：AI Agent 陪跑</h3><p>參加 Brickverse AI Agent 線上陪跑，這個網站就是第一份作業，從想法到部署上 Cloudflare</p></div>
 </div>
+</div>
 </section>
 
-<div class="band"><img class="px" src="img/editing.webp" alt="AI 剪輯工作室"><div class="cap">你出想法，AI 幫你剪</div></div>
-<section class="reveal">
-<h2>✂️ AI 剪輯導演課，籌備中</h2>
-<p>你出想法，AI 幫你剪<br>我正在籌備一門 AI 剪輯課，教怎麼讓 AI 剪出個人風格，而不是大家做出來都長一樣</p>
+<div class="scene edit" data-glow="teal"><div class="stage"><div class="pic" data-depth="img/editing-depth.webp" data-eye=".5,.42"><img src="img/editing.webp" alt="AI 剪輯工作室" loading="lazy"></div><div class="cap">你出想法，AI 幫你剪</div></div></div>
+<section id="course" data-glow="teal">
+<h2 class="rise"><span class="nb">✂️ AI 剪輯導演課，</span><span class="nb">籌備中</span></h2>
+<p class="rise"><span class="nb">一般剪輯課教你按哪個按鈕，</span><span class="nb">這堂課教你當導演</span><br><span class="nb">先看懂影片怎麼組成，</span><span class="nb">再用說的指揮 AI 剪片，</span><span class="nb">不需要剪輯或程式基礎</span></p>
+<div class="stats facts">
+<div class="stat rise"><b>16</b><span>單元，共 5 章</span></div>
+<div class="stat rise"><b>200+</b><span>分鐘（預計）</span></div>
+<div class="stat rise"><b>2</b><span>支實作作品</span></div>
+</div>
+<div class="ways">
+<div class="rise"><video src="video/subtutor.mp4" poster="img/subtutor.webp" muted loop playsinline preload="none" aria-label="SubTutor 剪輯軟體實際操作畫面"></video><h3>AI 操作剪輯軟體</h3><p>適合口播與螢幕錄影。AI 透過 MCP 去停頓、校對字幕、補畫面，說話時自動壓低配樂</p></div>
+<div class="rise"><video src="video/kinetic.mp4" poster="img/kinetic.webp" muted loop playsinline preload="none" aria-label="用提示詞做出來的動態字效片頭"></video><h3>用提示詞做後製特效</h3><p>片頭、字卡、圖表和轉場用 HyperFrames 製作，想換文字、顏色或節奏，改一句提示詞就好</p></div>
+</div>
+<div class="reel">
+<div class="strip" aria-hidden="true"><span style="flex-grow:4"><b>前言</b></span><span style="flex-grow:25"><b>第一章</b></span><span style="flex-grow:35"><b>第二章</b></span><span style="flex-grow:70"><b>第三章</b></span><span style="flex-grow:50"><b>第四章</b></span><span style="flex-grow:35"><b>第五章</b></span><i></i></div>
+<ol>
+<li><div class="who"><b>前言</b><span>4 分鐘</span></div><div><h3>開始之前</h3><ul><li>課程導覽<span>4 分</span></li></ul></div></li>
+<li><div class="who"><b>第一章</b><span>25 分鐘</span></div><div><h3>看懂影片，也看懂 AI 能幫什麼忙</h3><ul><li>兩種剪法的差別<span>8 分</span></li><li>影片的 12 個組成元素<span>10 分</span></li><li>必要工具安裝與檢查<span>7 分</span></li></ul></div></li>
+<li><div class="who"><b>第二章</b><span>35 分鐘</span></div><div><h3>把聲音做好</h3><ul><li>中文 AI 配音：語氣停頓、破音字與中英夾雜<span>12 分</span></li><li>請 AI 先試聽，只重做念錯的那一句<span>10 分</span></li><li>用 FFmpeg 處理影音<span>13 分</span></li></ul></div></li>
+<li><div class="who"><b>第三章</b><span>70 分鐘</span></div><div><h3>用提示詞做片頭、字卡與轉場</h3><ul><li>分析參考影片，寫成分鏡<span>15 分</span></li><li>HyperFrames 上手<span>20 分</span></li><li>片頭、片尾與轉場<span>15 分</span></li><li>實作：60 秒圖文短片<span>20 分</span></li></ul><p class="task">作業一：一支 30～60 秒的短片，也可以拿公司簡報或數據報告來做</p></div></li>
+<li><div class="who"><b>第四章</b><span>50 分鐘</span></div><div><h3>讓 AI 操作剪輯軟體</h3><ul><li>準備素材與 MCP 連線<span>12 分</span></li><li>粗剪：去停頓與贅字、校對字幕、降噪<span>15 分</span></li><li>實作：完成一支短影音<span>23 分</span></li></ul><p class="task">作業二：錄一段素材，完成去停頓、上字幕、補畫面</p></div></li>
+<li><div class="who"><b>第五章</b><span>35 分鐘</span></div><div><h3>讓成品拿得出手</h3><ul><li>出片前檢查清單，減少 AI 廉價感<span>10 分</span></li><li>兩種剪法混搭<span>12 分</span></li><li>商用版權注意事項<span>13 分</span></li></ul></div></li>
+</ol>
+</div>
 <div class="cards">
-<a class="card" href="https://aicut.mov/survey/"><h3>📝 先填問券</h3><p>告訴我你用 AI 剪片最卡在哪，課程內容會照大家的需求設計，開課第一時間通知你</p><span class="go">填問券調查 →</span></a>
-<a class="card" href="https://youtu.be/dySF-Yj1Gpo"><h3>🎬 看示範影片</h3><p>先看我怎麼讓 AI 剪輯做出個人風格、避免模板感，這支就是課程想教的核心</p><span class="go">看參考影片 →</span></a>
+<div class="rise"><a class="card" href="https://aicut.mov/course/"><h3>🎓 完整課程介紹</h3><p>單元細節、上課前要準備什麼、Mac 能不能上、常見問題，都整理在課程頁</p><span class="go">看課程介紹 →</span></a></div>
+<div class="rise"><a class="card" href="https://aicut.mov/survey/"><h3>📝 先填問券</h3><p>告訴我你用 AI 剪片最卡在哪，課程內容會照大家的需求設計，開課第一時間通知你</p><span class="go">填問券調查 →</span></a></div>
+<div class="rise"><a class="card" href="https://youtu.be/dySF-Yj1Gpo"><h3>🎬 看示範影片</h3><p>先看我怎麼讓 AI 剪輯做出個人風格、避免模板感，這支就是課程想教的核心</p><span class="go">看參考影片 →</span></a></div>
 </div>
 </section>
 
-<section class="reveal">
-<p class="big">先驗證，再相信</p>
-<p style="margin-top:1.4rem">數字由程式算，文字才給 AI 寫<br>AI 產出的東西，實際跑過、看過證據，才算完成<br>這是我做系統、教課、拍影片共同的原則</p>
-</section>
+<div class="scene creed" data-glow="amber">
+<div class="stage">
+<p class="big line">先驗證，再相信</p>
+<p class="line">數字由程式算，文字才給 AI 寫</p>
+<p class="line"><span class="nb">AI 產出的東西，</span><span class="nb">實際跑過、看過證據，</span><span class="nb">才算完成</span></p>
+<p class="line">這是我做系統、教課、拍影片共同的原則</p>
+</div>
+</div>
 
-<section class="reveal">
-<h2>最近的實測</h2>
+<section id="tests" data-glow="blue">
+<h2 class="rise">最近的實測</h2>
 <div class="gallery">
-<a class="gcard pop" href="https://youtu.be/AZRRuA5ywLY"><img src="img/AZRRuA5ywLY.jpg" alt="Astra 6.3 vs Opus 5.6"><div><h3>Astra 6.3 vs Opus 5.6 實測</h3><p>同一場打戲，兩個 AI 各贏兩關，從分鏡表打到 30 秒成片</p></div></a>
-<a class="gcard pop" href="https://youtu.be/xNTxceRZbbY"><img src="img/xNTxceRZbbY.jpg" alt="Muse Video 2 實戰"><div><h3>Muse Video 2 實戰</h3><p>用 AI Agent 加 MCP 全自動拍完實拍感短片，踩坑除錯全流程</p></div></a>
-<a class="gcard pop" href="https://youtu.be/dySF-Yj1Gpo"><img src="img/dySF-Yj1Gpo.jpg" alt="AI 剪輯個人風格示範"><div><h3>AI 剪出個人風格</h3><p>怎麼讓 AI 剪輯不跟別人撞風格，AI 剪輯導演課的核心示範</p></div></a>
+<div class="rise"><a class="gcard" href="https://youtu.be/AZRRuA5ywLY"><figure><img src="img/AZRRuA5ywLY.jpg" alt="Astra 6.3 vs Opus 5.6" loading="lazy"></figure><div><h3>Astra 6.3 vs Opus 5.6 實測</h3><p>同一場打戲，兩個 AI 各贏兩關，從分鏡表打到 30 秒成片</p></div></a></div>
+<div class="rise"><a class="gcard" href="https://youtu.be/xNTxceRZbbY"><figure><img src="img/xNTxceRZbbY.jpg" alt="Muse Video 2 實戰" loading="lazy"></figure><div><h3>Muse Video 2 實戰</h3><p>用 AI Agent 加 MCP 全自動拍完實拍感短片，踩坑除錯全流程</p></div></a></div>
+<div class="rise"><a class="gcard" href="https://youtu.be/dySF-Yj1Gpo"><figure><img src="img/dySF-Yj1Gpo.jpg" alt="AI 剪輯個人風格示範" loading="lazy"></figure><div><h3>AI 剪出個人風格</h3><p>怎麼讓 AI 剪輯不跟別人撞風格，AI 剪輯導演課的核心示範</p></div></a></div>
 </div>
 </section>
 
-<section class="reveal quiz">
-<h2>小測驗</h2>
+<section class="quiz" data-glow="amber">
+<h2 class="rise">小測驗</h2>
 <p>這個網站是怎麼上線的？</p>
-<button onclick="answer(false)">買主機、自己架伺服器</button>
-<button onclick="answer(true)">跟 AI 協作，部署到 Cloudflare</button>
-<button onclick="answer(false)">印出來貼在牆上</button>
-<div id="quizResult"></div>
+<button type="button" onclick="answer(false,this)">買主機、自己架伺服器</button>
+<button type="button" onclick="answer(true,this)">跟 AI 協作，部署到 Cloudflare</button>
+<button type="button" onclick="answer(false,this)">印出來貼在牆上</button>
+<div id="quizResult" role="status"></div>
 </section>
 
-<section class="reveal">
-<h2>找到我</h2>
+<section id="find" data-glow="blue">
+<h2 class="rise">找到我</h2>
 <p>影片、課程、日常實測，都在這幾個地方</p>
 <div class="socials">
-<a class="social yt" href="https://www.youtube.com/@pg-kt">YouTube</a>
-<a class="social th" href="https://www.threads.com/@cai.chengkai">Threads @cai.chengkai</a>
-<a class="social fb" href="https://www.facebook.com/profile.php?id=61564137718583">Facebook 凱文大叔教你寫程式</a>
-<a class="social hh" href="https://hahow.in/cr/ai-full-stack">Hahow 課程</a>
+<div class="rise"><a class="social yt" href="https://www.youtube.com/@pg-kt">YouTube</a></div>
+<div class="rise"><a class="social th" href="https://www.threads.com/@cai.chengkai">Threads @cai.chengkai</a></div>
+<div class="rise"><a class="social fb" href="https://www.facebook.com/profile.php?id=61564137718583">Facebook 凱文大叔教你寫程式</a></div>
+<div class="rise"><a class="social hh" href="https://hahow.in/cr/ai-full-stack">Hahow 課程</a></div>
 </div>
 </section>
 </main>
 <footer>Brickverse AI Agent 線上陪跑 · Week 1 作業<br>凱文大叔 Kevin Tsai 製作，部署於 Cloudflare</footer>
 <script>
-const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,ps=[];
-function resize(){W=c.width=innerWidth;H=c.height=innerHeight;ps=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,s:Math.random()*.35+.08,h:[199,38,330][Math.random()*3|0]}))}
-resize();addEventListener('resize',resize);
-let mx=-999,my=-999;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
-(function loop(){x.clearRect(0,0,W,H);for(const p of ps){p.y-=p.s;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<110){p.x+=dx/d*1.4;p.y+=dy/d*1.4}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`hsla(${p.h},90%,72%,.75)`;x.fill()}requestAnimationFrame(loop)})();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.18});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,t0=performance.now();(function tick(t){const k=Math.min(1,(t-t0)/1600);el.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString()+(k===1&&end>1000?'+':'');if(k<1)requestAnimationFrame(tick)})(t0);cio.unobserve(el)}),{threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+(()=>{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),smooth=v=>(v=clamp(v),v*v*(3-2*v));
 
-const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
-document.querySelectorAll('.pop').forEach(el=>pio.observe(el));
-const pxs=[...document.querySelectorAll('.px')];
-const bio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.25});
-document.querySelectorAll('.band').forEach(el=>bio.observe(el));
-function pan(){for(const im of pxs){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height)));const over=Math.max(0,im.offsetWidth-r.width);const x=-over*p;const s=1.12-0.12*p;im.style.transform=`translateX(${x}px) scale(${s})`;im.style.transformOrigin='left center'}}
-addEventListener('scroll',pan,{passive:true});addEventListener('resize',pan);pan();setTimeout(pan,600);
-function answer(ok){document.getElementById('quizResult').textContent=ok?'答對了！跟 AI 協作、部署到 Cloudflare，公開網址任何人都能打開':'再想想，提示：這個網站的網址結尾'}
+/* ---------- 進場與數字 ---------- */
+$$('.cards,.gallery,.stats,.socials').forEach(g=>[...g.children].forEach((el,i)=>el.style.setProperty('--i',i)));
+const seen=(els,fn,opt)=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fn(e.target)}}),opt);els.forEach(el=>io.observe(el))};
+seen($$('.rise'),el=>el.classList.add('in'),{rootMargin:'0px 0px -8% 0px'});
+if(!calm)seen($$('[data-count]'),el=>{
+  const end=+el.dataset.count,done=el.textContent,t0=performance.now();
+  (function tick(t){const k=clamp((t-t0)/1600);el.textContent=k<1?Math.round(end*(1-(1-k)**3)).toLocaleString():done;if(k<1)requestAnimationFrame(tick)})(t0);
+},{threshold:.6});
+
+/* ---------- 導覽與環境光：看畫面中線落在哪一段 ---------- */
+const links=$$('.nav div a'),glows=$$('.glow');
+const mid=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  const {glow}=e.target.dataset;glows.forEach(g=>g.classList.toggle('on',g.classList.contains(glow)));
+  links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-50% 0px -50% 0px'});
+$$('[data-glow]').forEach(el=>mid.observe(el));
+const nav=$('.nav');
+new IntersectionObserver(([e])=>nav.classList.toggle('show',!e.isIntersecting)).observe($('.hero'));
+
+/* ---------- 景深畫面：插畫 + 深度圖，近景與遠景依不同幅度移動 ---------- */
+const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;varying vec2 v;uniform sampler2D img,dep;uniform vec2 crop,org,off,eye;uniform float push,time,city;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 uv=v;float d=0.;
+for(int i=0;i<4;i++){d=texture2D(dep,uv*crop+org).r;uv=eye+(v-eye)/(1.04+push*(.24+.15*d))+off*(d-.35);}
+vec2 q=uv*crop+org;vec3 c=texture2D(img,q).rgb;
+float l=max(c.r,max(c.g,c.b)),win=city*smoothstep(.43,.47,q.x)*smoothstep(.85,.82,q.x)*smoothstep(.41,.38,q.y);
+float n=noise(q*vec2(240.,115.));
+c*=1.+win*smoothstep(.45,.8,l)*.35*sin(time*1.1+n*30.);
+gl_FragColor=vec4(c,1.);}`;
+async function depthView(box){
+  const img=$('img',box),cv=document.createElement('canvas'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
+  if(!gl)return null;
+  const dep=new Image();dep.src=box.dataset.depth;
+  await Promise.all([img.decode(),dep.decode()]);
+  const pr=gl.createProgram();
+  for(const[t,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(pr,s)}
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  [img,dep].forEach((im,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)});
+  const u=n=>gl.getUniformLocation(pr,n),U={crop:u('crop'),org:u('org'),off:u('off'),eye:u('eye'),push:u('push'),time:u('time')};
+  gl.uniform1i(u('img'),0);gl.uniform1i(u('dep'),1);gl.uniform1f(u('city'),+(box.dataset.city||0));
+  const eye=box.dataset.eye.split(',').map(Number);
+  function fit(){
+    const w=box.clientWidth,h=box.clientHeight,r=Math.min(devicePixelRatio||1,1.5);cv.width=w*r;cv.height=h*r;gl.viewport(0,0,cv.width,cv.height);
+    /* 對齊 object-fit:cover，和底下的 <img> 完全重合 */
+    const ia=img.naturalWidth/img.naturalHeight,ba=w/h,cx=Math.min(1,ba/ia),cy=Math.min(1,ia/ba);
+    const cs=getComputedStyle(box),fx=parseFloat(cs.getPropertyValue('--fx'))||50,fy=parseFloat(cs.getPropertyValue('--fy'))||50;
+    const ox=(1-cx)*fx/100,oy=(1-cy)*fy/100;
+    gl.uniform2f(U.crop,cx,cy);gl.uniform2f(U.org,ox,oy);gl.uniform2f(U.eye,clamp((eye[0]-ox)/cx),clamp((eye[1]-oy)/cy));
+  }
+  cv.addEventListener('webglcontextlost',()=>box.classList.remove('live'));
+  fit();new ResizeObserver(fit).observe(box);box.append(cv);
+  return(px,py,push,t)=>{gl.uniform2f(U.off,px,py);gl.uniform1f(U.push,push);gl.uniform1f(U.time,t);gl.drawArrays(gl.TRIANGLES,0,3);box.classList.add('live')};
+}
+
+/* 示範影片：進入畫面才載入播放，離開就暫停；減少動態時改由使用者自己按 */
+const clips=$$('.ways video');
+if(calm)clips.forEach(v=>v.controls=true);
+else{const vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});clips.forEach(v=>vio.observe(v))}
+
+/* 減少動態：內容全部直接呈現，不啟動捲動效果 */
+if(calm){$$('.tl,.line').forEach(el=>el.classList.add('lit'));return}
+
+/* ---------- 捲動場景 ---------- */
+const hero=$('.hero'),edit=$('.edit'),creed=$('.creed'),bands=$$('.band'),time=$('.timeline'),reel=$('.reel'),blocks=$$('.strip span'),cue=$('.strip i');
+const views={};
+const load=(k,el)=>depthView($('.pic',el)).then(v=>views[k]=v).catch(()=>{}); /* 失敗就保留原圖 */
+load('hero',hero);
+seen([edit],()=>load('edit',edit),{rootMargin:'100% 0px'});
+
+let vh,box=new Map(),nodes=[],rows=[],total=1;
+function measure(){
+  vh=innerHeight;
+  const at=el=>{const r=el.getBoundingClientRect();return{top:r.top+scrollY,h:r.height}};
+  [hero,edit,creed,time,reel,...bands].forEach(el=>box.set(el,at(el)));
+  nodes=$$('.tl').map(el=>({el,y:at(el).top+14}));
+  rows=$$('.reel ol>li').map((el,i)=>{const r=at(el);return{y:r.top,h:r.h,x:blocks[i].offsetLeft,w:blocks[i].offsetWidth}});
+  total=document.documentElement.scrollHeight-vh;
+}
+new ResizeObserver(measure).observe(document.body);addEventListener('resize',measure);measure();
+
+const introBox=$('.intro'),fade=$('.fade'),hint=$('.scroll'),bar=$('.nav i'),lines=$$('.creed .line'),stage=$('.stage',edit);
+const near=el=>{const b=box.get(el);return b.top<scrollY+vh*1.1&&b.top+b.h>scrollY-vh*.1};
+const open=(el,k)=>{const c=1-smooth(k);el.style.setProperty('--cx',c*7+'%');el.style.setProperty('--cy',c*5+'%');el.style.setProperty('--cr',c*28+'px')};
+let y=scrollY,tx=0,ty=0,mx=0,my=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5}},{passive:true});
+
+/* ---------- 微塵：近的大而快、遠的小而慢，跟著捲動流過 ---------- */
+const cv=$('#dust'),g=cv.getContext('2d');let W,H,ps=[];
+function sizeDust(){const r=Math.min(devicePixelRatio||1,2),w=innerWidth;H=innerHeight;cv.width=w*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);
+  if(w!==W){W=w;ps=Array.from({length:Math.min(80,W/14|0)},()=>{const z=Math.random()**2;return{x:Math.random(),y:Math.random(),z:.15+z*.85,c:Math.random()<.3?'#fbbf6b':'#9fd4f5',a:Math.random()*6.3}})}}
+sizeDust();addEventListener('resize',sizeDust);
+
+let last=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-last)/1000||.016),t=now/1000;last=now;
+  const ease=1-Math.exp(-dt*9);
+  y+=(scrollY-y)*ease;mx+=(tx-mx)*ease*.35;my+=(ty-my)*ease*.35;
+  const sx=mx+Math.sin(t*.32)*.16,sy=my+Math.cos(t*.25)*.12; /* 沒有滑鼠時也維持緩慢的鏡頭呼吸 */
+
+  g.clearRect(0,0,W,H);
+  for(const p of ps){
+    const px=((p.x*W-mx*p.z*46+Math.sin(t*.2+p.a)*14)%W+W)%W,py=((p.y*H-y*p.z*.22-t*p.z*7)%H+H)%H;
+    g.globalAlpha=(.22+.5*p.z)*(.75+.25*Math.sin(t*.7+p.a));g.fillStyle=p.c;g.beginPath();g.arc(px,py,.5+p.z*1.5,0,7);g.fill();
+  }
+  bar.style.transform=`scaleX(${clamp(y/total)})`;
+
+  if(near(hero)){
+    const b=box.get(hero),k=clamp((y-b.top)/(b.h-vh)),out=smooth(k/.55);
+    introBox.style.opacity=1-out;introBox.style.transform=`translateY(${-out*70}px)`;hint.style.opacity=1-smooth(k/.2);
+    introBox.style.visibility=out>.99?'hidden':'';
+    fade.style.opacity=.5*smooth((k-.5)/.5);
+    if(views.hero)views.hero(sx*.034,sy*.026,k*k*.5+k*.5,t);
+  }
+  for(const el of bands)if(near(el)){
+    const b=box.get(el),k=clamp((y+vh-b.top)/(vh+b.h));
+    $('img',el).style.transform=`translate3d(0,${(k-.5)*9}%,0) scale(${1.1-.08*k})`;
+    $('.cap',el).style.transform=`translate3d(0,${(.5-k)*70}px,0)`;
+  }
+  if(near(edit)){
+    const b=box.get(edit),k=clamp((y+vh-b.top)/b.h);
+    open(stage,k/.55);
+    if(views.edit)views.edit(sx*.04,sy*.03+(k-.6)*.03,smooth(k)*.55,t);
+  }
+  if(near(time)){
+    const b=box.get(time),head=y+vh*.62;
+    time.style.setProperty('--p',clamp((head-b.top)/b.h));
+    nodes.forEach(n=>n.el.classList.toggle('lit',head>n.y));
+  }
+  if(near(reel)){
+    const head=y+vh*.5;let i=rows.findIndex(r=>head<r.y+r.h);if(i<0)i=rows.length-1;
+    const r=rows[i];cue.style.setProperty('--x',r.x+r.w*clamp((head-r.y)/r.h)+'px');
+    blocks.forEach((b,n)=>b.classList.toggle('on',n===i&&head>r.y));
+  }
+  if(near(creed)){
+    const b=box.get(creed),k=(y-b.top)/(b.h-vh);
+    lines.forEach((el,i)=>el.classList.toggle('lit',k>-.12+i*.23));
+  }
+}
+requestAnimationFrame(frame);
+})();
+function answer(ok,btn){
+  document.querySelectorAll('.quiz button').forEach(b=>b.classList.remove('ok','no'));btn.classList.add(ok?'ok':'no');
+  document.getElementById('quizResult').textContent=ok?'答對了！跟 AI 協作、部署到 Cloudflare，公開網址任何人都能打開':'再想想，提示：這個網站的網址結尾';
+}
 </script>
 </body>
 </html>
