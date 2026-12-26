@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凱文大叔 Kevin Tsai｜開發者 × 老師 × 創作者</title>
+<meta name="description" content="凱文大叔 Kevin Tsai 的互動式自我介紹：YouTube 教學、Hahow 課程、AI 產品與開發實作。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b16;--panel:#101a2e;--line:#22314f;--txt:#e8eef7;--mut:#9fb0c7;--acc:#38bdf8;--amb:#f59e0b;--pink:#f472b6}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0}
+main{position:relative;z-index:1}
+section{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8vh 6vw;text-align:center}
+h1{font-size:clamp(2.6rem,9vw,5.5rem);line-height:1.15;background:linear-gradient(90deg,#38bdf8,#f59e0b,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.9rem,6vw,3.4rem);margin-bottom:1.2rem}
+p{font-size:clamp(1.05rem,2.6vw,1.45rem);line-height:1.95;color:var(--mut);max-width:860px}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+.tag{display:inline-block;border:1px solid var(--line);background:rgba(16,26,46,.8);color:#7dd3fc;border-radius:999px;padding:.4rem 1.1rem;margin:.3rem;font-size:1rem}
+.stats{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2rem}
+.stat{background:rgba(16,26,46,.85);border:1px solid var(--line);border-radius:20px;padding:1.6rem 2rem;min-width:190px}
+.stat b{display:block;font-size:2.6rem;color:var(--amb)}
+.stat span{color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;width:min(1080px,92vw);margin-top:2rem;text-align:left}
+.card{background:rgba(16,26,46,.9);border:1px solid var(--line);border-radius:20px;padding:1.6rem;transition:.35s;text-decoration:none;color:var(--txt);display:block}
+.card:hover{transform:translateY(-8px) scale(1.02);border-color:var(--acc);box-shadow:0 18px 40px rgba(56,189,248,.18)}
+.card h3{font-size:1.35rem;margin-bottom:.6rem}
+.card p{font-size:1rem;line-height:1.75}
+.card .go{color:var(--acc);margin-top:.8rem;display:block}
+.socials{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2rem}
+.social{border-radius:999px;padding:1rem 2.2rem;font-size:1.15rem;font-weight:700;text-decoration:none;color:#fff;transition:.3s}
+.social:hover{transform:scale(1.07)}
+.yt{background:#e11d48}.th{background:#111;border:1px solid #475569}.fb{background:#2563eb}.hh{background:#f59e0b;color:#111}
+.timeline{width:min(760px,92vw);text-align:left;margin-top:1rem}
+.tl{border-left:3px solid var(--line);padding:0 0 1.6rem 1.6rem;position:relative}
+.tl::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--amb)}
+.tl h3{color:#fff}.tl p{font-size:1.05rem}
+.quiz button{display:block;margin:.7rem auto;background:rgba(16,26,46,.9);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:1rem 2rem;font-size:1.15rem;cursor:pointer;width:min(520px,88vw);transition:.3s}
+.quiz button:hover{border-color:var(--amb);transform:scale(1.03)}
+#quizResult{margin-top:1.2rem;font-size:1.35rem;color:var(--amb);min-height:2.2rem}
+.scroll{position:absolute;bottom:28px;color:var(--mut);animation:bob 1.8s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+footer{padding:3rem 6vw 5rem;text-align:center;color:var(--mut);position:relative;z-index:1}
+.big{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;color:var(--amb);line-height:1.3}
+
+.hero-bg{position:absolute;inset:0;background:url(img/hero.webp) center/cover;opacity:.55;z-index:-1}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.35),rgba(7,11,22,.92))}
+.band{height:62vh;overflow:hidden;position:relative}
+.band img{width:100%;height:130%;object-fit:cover;position:absolute;left:0;top:-15%;will-change:transform}
+.band .cap{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:clamp(1.3rem,4vw,2.2rem);font-weight:800;text-shadow:0 3px 18px #000;z-index:2}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.55),transparent 35%,transparent 60%,rgba(7,11,22,.75))}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem;width:min(1140px,94vw);margin-top:2rem}
+.gcard{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:rgba(16,26,46,.92);text-decoration:none;color:var(--txt);transition:.35s;text-align:left}
+.gcard:hover{transform:translateY(-8px) scale(1.02);border-color:var(--amb)}
+.gcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.gcard div{padding:1.1rem 1.3rem}.gcard h3{font-size:1.15rem;margin-bottom:.4rem}.gcard p{font-size:.98rem;line-height:1.65}
+.pop{opacity:0;transform:translateY(70px) scale(.94);transition:opacity .9s,transform .9s}
+.pop.in{opacity:1;transform:none}
+
+@media (max-width:640px){
+section{min-height:auto;padding:12vh 6vw}
+section:first-of-type{min-height:100svh}
+h1{font-size:3rem}h2{font-size:2rem}p{font-size:1.05rem;line-height:1.85}
+.hero-bg{background-position:68% center;opacity:.5}
+.band{height:44vh}.band .cap{font-size:1.45rem;bottom:18px;padding:0 5vw}
+.stats{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.stat{min-width:0;padding:1.2rem .6rem}.stat b{font-size:2rem}
+.cards,.gallery{grid-template-columns:1fr}
+.card,.gcard{width:100%}
+.socials{flex-direction:column;width:100%}.social{text-align:center}
+.timeline{width:100%}
+.big{font-size:2.5rem}
+.tag{font-size:.92rem;padding:.32rem .85rem}
+}
+
+.band img{height:100%;width:auto;min-width:100%;max-width:none;object-fit:cover;top:0}
+.band{clip-path:inset(6% 4% round 28px);transition:clip-path 1s ease}
+.band.in{clip-path:inset(0 0 round 0)}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<main>
+<section style="position:relative">
+<div class="hero-bg"></div>
+<h1>凱文大叔<br>Kevin Tsai</h1>
+<p style="margin-top:1.2rem">開發者 × 老師 × 創作者<br>白天做企業系統，下班教 AI、拍影片、做產品</p>
+<div style="margin-top:1.4rem"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">AI Agent</span><span class="tag">Vibe Coding</span><span class="tag">AI 剪輯</span></div>
+<div class="scroll">往下滑，認識我 ↓</div>
+</section>
+
+<div class="band"><img class="px" src="img/xNTxceRZbbY.jpg" alt="Muse Video 2 實戰影片"><div class="cap">實測，不是聽說</div></div>
+<section class="reveal">
+<h2>用數字認識我</h2>
+<div class="stats">
+<div class="stat"><b data-count="15300">0</b><span>YouTube 訂閱</span></div>
+<div class="stat"><b data-count="171">0</b><span>支教學影片</span></div>
+<div class="stat"><b data-count="56">0</b><span>Hahow 課程單元</span></div>
+<div class="stat"><b data-count="30">0</b><span>天鐵人賽系列文</span></div>
+</div>
+<p style="margin-top:2rem">iThome 鐵人賽佳作與鐵人鍊成，知識島大冒險拿下 AI 創新競賽第一名</p>
+</section>
+
+<section class="reveal">
+<h2>我在做什麼</h2>
+<div class="cards">
+<a class="card" href="https://www.youtube.com/@pg-kt"><h3>🎬 YouTube 教學</h3><p>「凱文大叔 AI 程式設計教室」實測 AI 工具、拆解工作流，從 Muse Video 2 到模型對決，全部實際跑給你看</p><span class="go">去看頻道 →</span></a>
+<a class="card" href="https://hahow.in/cr/ai-full-stack"><h3>🎓 Hahow 線上課</h3><p>駕馭 AI 的全端實戰養成班，9 章 56 單元，用 Java 21、Spring AI、React 打造企業級 AI CRM</p><span class="go">看課程 →</span></a>
+<a class="card" href="https://subtutor.aicut.mov"><h3>🛠 自己做產品</h3><p>SubTutor 字幕工具、知識島大冒險教育遊戲、p2live2d 說話頭像，想到就做出來給人用</p><span class="go">試用 SubTutor →</span></a>
+<a class="card" href="https://aicut.mov/survey/"><h3>✂️ AI 剪輯課籌備中</h3><p>正在做問券調查，想知道大家用 AI 剪片最卡在哪，先填問券，開課第一時間通知你</p><span class="go">填問券 →</span></a>
+</div>
+</section>
+
+<div class="band"><img class="px" src="img/poster.png" alt="Astra 6.3 vs Opus 5.6 打戲對決"><div class="cap">兩個 AI 各贏兩關</div></div>
+<section class="reveal">
+<h2>一路走來</h2>
+<div class="timeline">
+<div class="tl"><h3>企業系統開發者</h3><p>在製造業做 PLM 與內部系統，Java / Spring Boot 後端、React 前端，系統要上線、要有人用，容不得含糊</p></div>
+<div class="tl"><h3>開始教課與寫作</h3><p>把實作經驗寫成 30 天鐵人賽系列，在 Hahow 開 AI 全端課，教 Dify 與 Vibe Coding</p></div>
+<div class="tl"><h3>變成創作者</h3><p>YouTube 頻道經營到 15,000+ 訂閱，實測每個新 AI 工具，踩坑過程全公開</p></div>
+<div class="tl"><h3>現在：AI Agent 陪跑</h3><p>參加 Brickverse AI Agent 線上陪跑，這個網站就是第一份作業，從想法到部署上 Cloudflare</p></div>
+</div>
+</section>
+
+<div class="band"><img class="px" src="img/editing.webp" alt="AI 剪輯工作室"><div class="cap">你出想法，AI 幫你剪</div></div>
+<section class="reveal">
+<h2>✂️ AI 剪輯導演課，籌備中</h2>
+<p>你出想法，AI 幫你剪<br>我正在籌備一門 AI 剪輯課，教怎麼讓 AI 剪出個人風格，而不是大家做出來都長一樣</p>
+<div class="cards">
+<a class="card" href="https://aicut.mov/survey/"><h3>📝 先填問券</h3><p>告訴我你用 AI 剪片最卡在哪，課程內容會照大家的需求設計，開課第一時間通知你</p><span class="go">填問券調查 →</span></a>
+<a class="card" href="https://youtu.be/dySF-Yj1Gpo"><h3>🎬 看示範影片</h3><p>先看我怎麼讓 AI 剪輯做出個人風格、避免模板感，這支就是課程想教的核心</p><span class="go">看參考影片 →</span></a>
+</div>
+</section>
+
+<section class="reveal">
+<p class="big">先驗證，再相信</p>
+<p style="margin-top:1.4rem">數字由程式算，文字才給 AI 寫<br>AI 產出的東西，實際跑過、看過證據，才算完成<br>這是我做系統、教課、拍影片共同的原則</p>
+</section>
+
+<section class="reveal">
+<h2>最近的實測</h2>
+<div class="gallery">
+<a class="gcard pop" href="https://youtu.be/AZRRuA5ywLY"><img src="img/AZRRuA5ywLY.jpg" alt="Astra 6.3 vs Opus 5.6"><div><h3>Astra 6.3 vs Opus 5.6 實測</h3><p>同一場打戲，兩個 AI 各贏兩關，從分鏡表打到 30 秒成片</p></div></a>
+<a class="gcard pop" href="https://youtu.be/xNTxceRZbbY"><img src="img/xNTxceRZbbY.jpg" alt="Muse Video 2 實戰"><div><h3>Muse Video 2 實戰</h3><p>用 AI Agent 加 MCP 全自動拍完實拍感短片，踩坑除錯全流程</p></div></a>
+<a class="gcard pop" href="https://youtu.be/dySF-Yj1Gpo"><img src="img/dySF-Yj1Gpo.jpg" alt="AI 剪輯個人風格示範"><div><h3>AI 剪出個人風格</h3><p>怎麼讓 AI 剪輯不跟別人撞風格，AI 剪輯導演課的核心示範</p></div></a>
+</div>
+</section>
+
+<section class="reveal quiz">
+<h2>小測驗</h2>
+<p>這個網站是怎麼上線的？</p>
+<button onclick="answer(false)">買主機、自己架伺服器</button>
+<button onclick="answer(true)">跟 AI 協作，部署到 Cloudflare</button>
+<button onclick="answer(false)">印出來貼在牆上</button>
+<div id="quizResult"></div>
+</section>
+
+<section class="reveal">
+<h2>找到我</h2>
+<p>影片、課程、日常實測，都在這幾個地方</p>
+<div class="socials">
+<a class="social yt" href="https://www.youtube.com/@pg-kt">YouTube</a>
+<a class="social th" href="https://www.threads.com/@cai.chengkai">Threads @cai.chengkai</a>
+<a class="social fb" href="https://www.facebook.com/profile.php?id=61564137718583">Facebook 凱文大叔教你寫程式</a>
+<a class="social hh" href="https://hahow.in/cr/ai-full-stack">Hahow 課程</a>
+</div>
+</section>
+</main>
+<footer>Brickverse AI Agent 線上陪跑 · Week 1 作業<br>凱文大叔 Kevin Tsai 製作，部署於 Cloudflare</footer>
+<script>
+const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,ps=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;ps=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,s:Math.random()*.35+.08,h:[199,38,330][Math.random()*3|0]}))}
+resize();addEventListener('resize',resize);
+let mx=-999,my=-999;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+(function loop(){x.clearRect(0,0,W,H);for(const p of ps){p.y-=p.s;if(p.y<-4){p.y=H+4;p.x=Math.random()*W}const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<110){p.x+=dx/d*1.4;p.y+=dy/d*1.4}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`hsla(${p.h},90%,72%,.75)`;x.fill()}requestAnimationFrame(loop)})();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,t0=performance.now();(function tick(t){const k=Math.min(1,(t-t0)/1600);el.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString()+(k===1&&end>1000?'+':'');if(k<1)requestAnimationFrame(tick)})(t0);cio.unobserve(el)}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
+document.querySelectorAll('.pop').forEach(el=>pio.observe(el));
+const pxs=[...document.querySelectorAll('.px')];
+const bio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.25});
+document.querySelectorAll('.band').forEach(el=>bio.observe(el));
+function pan(){for(const im of pxs){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height)));const over=Math.max(0,im.offsetWidth-r.width);const x=-over*p;const s=1.12-0.12*p;im.style.transform=`translateX(${x}px) scale(${s})`;im.style.transformOrigin='left center'}}
+addEventListener('scroll',pan,{passive:true});addEventListener('resize',pan);pan();setTimeout(pan,600);
+function answer(ok){document.getElementById('quizResult').textContent=ok?'答對了！跟 AI 協作、部署到 Cloudflare，公開網址任何人都能打開':'再想想，提示：這個網站的網址結尾'}
+</script>
+</body>
+</html>
