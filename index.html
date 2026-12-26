@@ -22,6 +22,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amb);outline-offset
 #dust{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main,footer{position:relative;z-index:1}
 
+picture{display:contents}
+
 /* 導覽 */
 .nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,20px);height:56px;background:rgba(7,11,22,.96);border-bottom:1px solid rgba(34,49,79,.7);transform:translateY(-100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
 .nav.show{transform:none;visibility:visible;transition:transform .5s var(--ease)}
@@ -188,7 +190,7 @@ html{scroll-behavior:auto}
 <main>
 <div class="scene hero" id="top" data-glow="blue">
 <div class="stage">
-<div class="pic" data-depth="img/hero-depth.webp" data-eye=".42,.3" data-city="1"><img src="img/hero.webp" alt="凱文大叔在工作室裡，窗外是台北夜景" fetchpriority="high"></div>
+<div class="pic" data-depth="img/hero-depth.webp" data-eye=".42,.3" data-city="1"><picture><source srcset="img/hero.avif" type="image/avif"><img src="img/hero.webp" alt="凱文大叔在工作室裡，窗外是台北夜景" fetchpriority="high"></picture></div>
 <div class="shade"></div>
 <div class="intro">
 <h1>凱文大叔<br>Kevin Tsai</h1>
@@ -224,7 +226,7 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<div class="band fight" data-glow="amber"><div class="pic"><img src="img/fight.webp" alt="Astra 6.3 vs Opus 5.6 打戲對決" loading="lazy"></div><div class="cap">兩個 AI 各贏兩關</div></div>
+<div class="band fight" data-glow="amber"><div class="pic"><picture><source srcset="img/fight.avif" type="image/avif"><img src="img/fight.webp" alt="Astra 6.3 vs Opus 5.6 打戲對決" loading="lazy"></picture></div><div class="cap">兩個 AI 各贏兩關</div></div>
 <section id="path" data-glow="blue">
 <div class="path">
 <h2 class="rise">一路走來</h2>
@@ -237,7 +239,7 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<div class="scene edit" data-glow="teal"><div class="stage"><div class="pic" data-depth="img/editing-depth.webp" data-eye=".5,.42"><img src="img/editing.webp" alt="AI 剪輯工作室" loading="lazy"></div><div class="cap">你出想法，AI 幫你剪</div></div></div>
+<div class="scene edit" data-glow="teal"><div class="stage"><div class="pic" data-depth="img/editing-depth.webp" data-eye=".5,.42"><picture><source srcset="img/editing.avif" type="image/avif"><img src="img/editing.webp" alt="AI 剪輯工作室" loading="lazy"></picture></div><div class="cap">你出想法，AI 幫你剪</div></div></div>
 <section id="course" data-glow="teal">
 <h2 class="rise"><span class="nb">✂️ AI 剪輯導演課，</span><span class="nb">籌備中</span></h2>
 <p class="rise"><span class="nb">一般剪輯課教你按哪個按鈕，</span><span class="nb">這堂課教你當導演</span><br><span class="nb">先看懂影片怎麼組成，</span><span class="nb">再用說的指揮 AI 剪片，</span><span class="nb">不需要剪輯或程式基礎</span></p>
@@ -280,9 +282,9 @@ html{scroll-behavior:auto}
 <section id="tests" data-glow="blue">
 <h2 class="rise">最近的實測</h2>
 <div class="gallery">
-<div class="rise"><a class="gcard" href="https://youtu.be/AZRRuA5ywLY"><figure><img src="img/AZRRuA5ywLY.jpg" alt="Astra 6.3 vs Opus 5.6" loading="lazy"></figure><div><h3>Astra 6.3 vs Opus 5.6 實測</h3><p>同一場打戲，兩個 AI 各贏兩關，從分鏡表打到 30 秒成片</p></div></a></div>
-<div class="rise"><a class="gcard" href="https://youtu.be/xNTxceRZbbY"><figure><img src="img/xNTxceRZbbY.jpg" alt="Muse Video 2 實戰" loading="lazy"></figure><div><h3>Muse Video 2 實戰</h3><p>用 AI Agent 加 MCP 全自動拍完實拍感短片，踩坑除錯全流程</p></div></a></div>
-<div class="rise"><a class="gcard" href="https://youtu.be/dySF-Yj1Gpo"><figure><img src="img/dySF-Yj1Gpo.jpg" alt="AI 剪輯個人風格示範" loading="lazy"></figure><div><h3>AI 剪出個人風格</h3><p>怎麼讓 AI 剪輯不跟別人撞風格，AI 剪輯導演課的核心示範</p></div></a></div>
+<div class="rise"><a class="gcard" href="https://youtu.be/AZRRuA5ywLY"><figure><picture><source srcset="img/AZRRuA5ywLY.avif" type="image/avif"><img src="img/AZRRuA5ywLY.webp" alt="Astra 6.3 vs Opus 5.6" loading="lazy"></picture></figure><div><h3>Astra 6.3 vs Opus 5.6 實測</h3><p>同一場打戲，兩個 AI 各贏兩關，從分鏡表打到 30 秒成片</p></div></a></div>
+<div class="rise"><a class="gcard" href="https://youtu.be/xNTxceRZbbY"><figure><picture><source srcset="img/xNTxceRZbbY.avif" type="image/avif"><img src="img/xNTxceRZbbY.webp" alt="Muse Video 2 實戰" loading="lazy"></picture></figure><div><h3>Muse Video 2 實戰</h3><p>用 AI Agent 加 MCP 全自動拍完實拍感短片，踩坑除錯全流程</p></div></a></div>
+<div class="rise"><a class="gcard" href="https://youtu.be/dySF-Yj1Gpo"><figure><picture><source srcset="img/dySF-Yj1Gpo.avif" type="image/avif"><img src="img/dySF-Yj1Gpo.webp" alt="AI 剪輯個人風格示範" loading="lazy"></picture></figure><div><h3>AI 剪出個人風格</h3><p>怎麼讓 AI 剪輯不跟別人撞風格，AI 剪輯導演課的核心示範</p></div></a></div>
 </div>
 </section>
 
