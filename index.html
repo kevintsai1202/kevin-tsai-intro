@@ -33,7 +33,7 @@ main,footer{position:relative;z-index:1}
 /* 共用排版 */
 section{padding:clamp(96px,17vh,180px) 6vw;display:flex;flex-direction:column;align-items:center;text-align:center}
 h1{font-size:clamp(2.8rem,7.2vw,6.2rem);line-height:1.08;font-weight:800}
-h1,h2,p{text-wrap:balance}
+.nb{display:inline-block} /* 中文以子句為單位換行，不斷在詞中間 */
 h2{font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.25;margin-bottom:1.2rem}
 p{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.9;color:var(--mut);max-width:860px}
 
@@ -119,6 +119,28 @@ p{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.9;color:var(--mut);max-wid
 .creed p:not(.big){margin-top:1.1rem;color:var(--txt);font-size:clamp(1.1rem,2.1vw,1.7rem);line-height:1.6}
 .js .creed .line{opacity:.16;transition:opacity .7s}.js .creed .line.lit{opacity:1}
 
+/* 剪輯課：時間軸每段寬度就是該章分鐘數 */
+.facts{grid-template-columns:repeat(3,1fr);width:min(860px,100%)}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.6rem);width:min(1160px,100%);text-align:left}
+.ways video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#0b1220}
+.ways h3{font-size:clamp(1.25rem,2vw,1.6rem);margin:1.1rem 0 .3rem}.ways p{font-size:1.05rem;line-height:1.75}
+.reel{width:min(1160px,100%);margin:clamp(4rem,10vh,7rem) 0 2rem;text-align:left}
+.reel ol,.reel ul{list-style:none}
+.strip{position:sticky;top:56px;z-index:3;display:flex;gap:3px;padding:14px 0;background:var(--bg)}
+.strip span{flex:1 1 0;min-width:0;height:44px;border-radius:6px;background:#12303a;color:#8fb9bd;display:flex;align-items:center;padding-left:.8rem;overflow:hidden;white-space:nowrap;transition:background .4s,color .4s}
+.strip span:first-child{padding:0}.strip span:first-child b{display:none}
+.strip b{font-size:.95rem;font-weight:600}
+.strip .on{background:#1f7a7c;color:#fff}
+.strip i{position:absolute;top:6px;bottom:6px;left:0;width:2px;background:#ff7a3d;transform:translateX(var(--x,0))}
+.strip i::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top:8px solid #ff7a3d}
+.reel ol>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1rem 3vw;padding:2.2rem 0;border-bottom:1px solid var(--line)}
+.reel ol>li:last-child{border:0}
+.who b{display:block;font-size:1.15rem}.who span{color:var(--mut)}
+.reel h3{font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.4;margin-bottom:.8rem}
+.reel ul li{display:flex;justify-content:space-between;gap:1.5rem;color:var(--mut);line-height:1.6;padding:.28rem 0;font-size:1.05rem}
+.reel ul span{flex:none;font-variant-numeric:tabular-nums}
+.task{margin-top:.8rem;font-size:1.05rem;line-height:1.6;color:#6fd6d0;max-width:none}
+
 /* 小測驗 */
 .quiz button{display:block;margin:.8rem auto;background:rgba(14,23,41,.9);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:1rem 2rem;font:inherit;font-size:1.1rem;cursor:pointer;width:min(520px,86vw);transition:border-color .3s,background .3s}
 .quiz button:hover{border-color:var(--amb)}
@@ -138,6 +160,10 @@ footer{padding:3rem 6vw 5rem;text-align:center;color:var(--mut);line-height:1.8}
 .intro{bottom:64px}
 .shade{background:linear-gradient(180deg,rgba(7,11,22,.2),transparent 25%,transparent 34%,rgba(7,11,22,.82) 62%,var(--bg))}
 .stats{grid-template-columns:1fr 1fr;gap:2.2rem 0}.stat:nth-child(odd){border:0}
+.facts{grid-template-columns:repeat(3,1fr)}.facts .stat{padding:.4rem .5rem;border-left:1px solid var(--line)}.facts .stat:first-child{border:0}.facts .stat b{font-size:2.3rem}.facts .stat{padding:.4rem .2rem}.facts .stat span{font-size:.88rem}
+.ways{grid-template-columns:1fr;gap:2.4rem}
+.strip{top:48px}.strip span{height:36px;padding:0;justify-content:center}.strip b{font-size:.8rem}
+.reel ol>li{grid-template-columns:1fr;gap:.6rem;padding:1.8rem 0}.who{display:flex;gap:.8rem;align-items:baseline}
 .gallery{grid-template-columns:1fr}
 .path{grid-template-columns:1fr;gap:1.4rem}.path h2{position:static}
 .band{height:62vh;height:62svh}.coffee .pic{width:74%}
@@ -185,7 +211,7 @@ html{scroll-behavior:auto}
 <div class="stat rise"><b data-count="56">56</b><span>Hahow 課程單元</span></div>
 <div class="stat rise"><b data-count="30">30</b><span>天鐵人賽系列文</span></div>
 </div>
-<p class="rise">iThome 鐵人賽佳作與鐵人鍊成，知識島大冒險拿下 AI 創新競賽第一名</p>
+<p class="rise"><span class="nb">iThome 鐵人賽佳作與鐵人鍊成，</span><span class="nb">知識島大冒險拿下 AI 創新競賽第一名</span></p>
 </section>
 
 <section id="work" data-glow="blue">
@@ -213,9 +239,30 @@ html{scroll-behavior:auto}
 
 <div class="scene edit" data-glow="teal"><div class="stage"><div class="pic" data-depth="img/editing-depth.webp" data-eye=".5,.42"><img src="img/editing.webp" alt="AI 剪輯工作室" loading="lazy"></div><div class="cap">你出想法，AI 幫你剪</div></div></div>
 <section id="course" data-glow="teal">
-<h2 class="rise">✂️ AI 剪輯導演課，籌備中</h2>
-<p class="rise">你出想法，AI 幫你剪<br>我正在籌備一門 AI 剪輯課，教怎麼讓 AI 剪出個人風格，而不是大家做出來都長一樣</p>
+<h2 class="rise"><span class="nb">✂️ AI 剪輯導演課，</span><span class="nb">籌備中</span></h2>
+<p class="rise"><span class="nb">一般剪輯課教你按哪個按鈕，</span><span class="nb">這堂課教你當導演</span><br><span class="nb">先看懂影片怎麼組成，</span><span class="nb">再用說的指揮 AI 剪片，</span><span class="nb">不需要剪輯或程式基礎</span></p>
+<div class="stats facts">
+<div class="stat rise"><b>16</b><span>單元，共 5 章</span></div>
+<div class="stat rise"><b>200+</b><span>分鐘（預計）</span></div>
+<div class="stat rise"><b>2</b><span>支實作作品</span></div>
+</div>
+<div class="ways">
+<div class="rise"><video src="video/subtutor.mp4" poster="img/subtutor.webp" muted loop playsinline preload="none" aria-label="SubTutor 剪輯軟體實際操作畫面"></video><h3>AI 操作剪輯軟體</h3><p>適合口播與螢幕錄影。AI 透過 MCP 去停頓、校對字幕、補畫面，說話時自動壓低配樂</p></div>
+<div class="rise"><video src="video/kinetic.mp4" poster="img/kinetic.webp" muted loop playsinline preload="none" aria-label="用提示詞做出來的動態字效片頭"></video><h3>用提示詞做後製特效</h3><p>片頭、字卡、圖表和轉場用 HyperFrames 製作，想換文字、顏色或節奏，改一句提示詞就好</p></div>
+</div>
+<div class="reel">
+<div class="strip" aria-hidden="true"><span style="flex-grow:4"><b>前言</b></span><span style="flex-grow:25"><b>第一章</b></span><span style="flex-grow:35"><b>第二章</b></span><span style="flex-grow:70"><b>第三章</b></span><span style="flex-grow:50"><b>第四章</b></span><span style="flex-grow:35"><b>第五章</b></span><i></i></div>
+<ol>
+<li><div class="who"><b>前言</b><span>4 分鐘</span></div><div><h3>開始之前</h3><ul><li>課程導覽<span>4 分</span></li></ul></div></li>
+<li><div class="who"><b>第一章</b><span>25 分鐘</span></div><div><h3>看懂影片，也看懂 AI 能幫什麼忙</h3><ul><li>兩種剪法的差別<span>8 分</span></li><li>影片的 12 個組成元素<span>10 分</span></li><li>必要工具安裝與檢查<span>7 分</span></li></ul></div></li>
+<li><div class="who"><b>第二章</b><span>35 分鐘</span></div><div><h3>把聲音做好</h3><ul><li>中文 AI 配音：語氣停頓、破音字與中英夾雜<span>12 分</span></li><li>請 AI 先試聽，只重做念錯的那一句<span>10 分</span></li><li>用 FFmpeg 處理影音<span>13 分</span></li></ul></div></li>
+<li><div class="who"><b>第三章</b><span>70 分鐘</span></div><div><h3>用提示詞做片頭、字卡與轉場</h3><ul><li>分析參考影片，寫成分鏡<span>15 分</span></li><li>HyperFrames 上手<span>20 分</span></li><li>片頭、片尾與轉場<span>15 分</span></li><li>實作：60 秒圖文短片<span>20 分</span></li></ul><p class="task">作業一：一支 30～60 秒的短片，也可以拿公司簡報或數據報告來做</p></div></li>
+<li><div class="who"><b>第四章</b><span>50 分鐘</span></div><div><h3>讓 AI 操作剪輯軟體</h3><ul><li>準備素材與 MCP 連線<span>12 分</span></li><li>粗剪：去停頓與贅字、校對字幕、降噪<span>15 分</span></li><li>實作：完成一支短影音<span>23 分</span></li></ul><p class="task">作業二：錄一段素材，完成去停頓、上字幕、補畫面</p></div></li>
+<li><div class="who"><b>第五章</b><span>35 分鐘</span></div><div><h3>讓成品拿得出手</h3><ul><li>出片前檢查清單，減少 AI 廉價感<span>10 分</span></li><li>兩種剪法混搭<span>12 分</span></li><li>商用版權注意事項<span>13 分</span></li></ul></div></li>
+</ol>
+</div>
 <div class="cards">
+<div class="rise"><a class="card" href="https://aicut.mov/course/"><h3>🎓 完整課程介紹</h3><p>單元細節、上課前要準備什麼、Mac 能不能上、常見問題，都整理在課程頁</p><span class="go">看課程介紹 →</span></a></div>
 <div class="rise"><a class="card" href="https://aicut.mov/survey/"><h3>📝 先填問券</h3><p>告訴我你用 AI 剪片最卡在哪，課程內容會照大家的需求設計，開課第一時間通知你</p><span class="go">填問券調查 →</span></a></div>
 <div class="rise"><a class="card" href="https://youtu.be/dySF-Yj1Gpo"><h3>🎬 看示範影片</h3><p>先看我怎麼讓 AI 剪輯做出個人風格、避免模板感，這支就是課程想教的核心</p><span class="go">看參考影片 →</span></a></div>
 </div>
@@ -225,7 +272,7 @@ html{scroll-behavior:auto}
 <div class="stage">
 <p class="big line">先驗證，再相信</p>
 <p class="line">數字由程式算，文字才給 AI 寫</p>
-<p class="line">AI 產出的東西，實際跑過、看過證據，才算完成</p>
+<p class="line"><span class="nb">AI 產出的東西，</span><span class="nb">實際跑過、看過證據，</span><span class="nb">才算完成</span></p>
 <p class="line">這是我做系統、教課、拍影片共同的原則</p>
 </div>
 </div>
@@ -327,22 +374,28 @@ async function depthView(box){
   return(px,py,push,t)=>{gl.uniform2f(U.off,px,py);gl.uniform1f(U.push,push);gl.uniform1f(U.time,t);gl.drawArrays(gl.TRIANGLES,0,3);box.classList.add('live')};
 }
 
+/* 示範影片：進入畫面才載入播放，離開就暫停；減少動態時改由使用者自己按 */
+const clips=$$('.ways video');
+if(calm)clips.forEach(v=>v.controls=true);
+else{const vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});clips.forEach(v=>vio.observe(v))}
+
 /* 減少動態：內容全部直接呈現，不啟動捲動效果 */
 if(calm){$$('.tl,.line').forEach(el=>el.classList.add('lit'));return}
 
 /* ---------- 捲動場景 ---------- */
-const hero=$('.hero'),edit=$('.edit'),creed=$('.creed'),bands=$$('.band'),time=$('.timeline');
+const hero=$('.hero'),edit=$('.edit'),creed=$('.creed'),bands=$$('.band'),time=$('.timeline'),reel=$('.reel'),blocks=$$('.strip span'),cue=$('.strip i');
 const views={};
 const load=(k,el)=>depthView($('.pic',el)).then(v=>views[k]=v).catch(()=>{}); /* 失敗就保留原圖 */
 load('hero',hero);
 seen([edit],()=>load('edit',edit),{rootMargin:'100% 0px'});
 
-let vh,box=new Map(),nodes=[],total=1;
+let vh,box=new Map(),nodes=[],rows=[],total=1;
 function measure(){
   vh=innerHeight;
   const at=el=>{const r=el.getBoundingClientRect();return{top:r.top+scrollY,h:r.height}};
-  [hero,edit,creed,time,...bands].forEach(el=>box.set(el,at(el)));
+  [hero,edit,creed,time,reel,...bands].forEach(el=>box.set(el,at(el)));
   nodes=$$('.tl').map(el=>({el,y:at(el).top+14}));
+  rows=$$('.reel ol>li').map((el,i)=>{const r=at(el);return{y:r.top,h:r.h,x:blocks[i].offsetLeft,w:blocks[i].offsetWidth}});
   total=document.documentElement.scrollHeight-vh;
 }
 new ResizeObserver(measure).observe(document.body);addEventListener('resize',measure);measure();
@@ -395,6 +448,11 @@ function frame(now){
     const b=box.get(time),head=y+vh*.62;
     time.style.setProperty('--p',clamp((head-b.top)/b.h));
     nodes.forEach(n=>n.el.classList.toggle('lit',head>n.y));
+  }
+  if(near(reel)){
+    const head=y+vh*.5;let i=rows.findIndex(r=>head<r.y+r.h);if(i<0)i=rows.length-1;
+    const r=rows[i];cue.style.setProperty('--x',r.x+r.w*clamp((head-r.y)/r.h)+'px');
+    blocks.forEach((b,n)=>b.classList.toggle('on',n===i&&head>r.y));
   }
   if(near(creed)){
     const b=box.get(creed),k=(y-b.top)/(b.h-vh);
